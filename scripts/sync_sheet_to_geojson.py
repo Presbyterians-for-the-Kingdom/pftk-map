@@ -87,6 +87,10 @@ PUBLISHED_LIB_LEVELS = {3, 2}
 # include them anyway, e.g. where there are few other churches nearby. Their
 # rating is NOT published (lib_level is written as null) and they're flagged
 # with OVERRIDE_OUTPUT_KEY so the map shows them as "Included by PftK".
+# Used only for the counts in data/presbytery_coverage.geojson (see
+# presbytery_coverage.py); the presbytery itself is not published per church.
+PRESBYTERY_COLUMN_CANDIDATES = ["presbytery"]
+
 OVERRIDE_COLUMN_CANDIDATES = ["map_override", "map override", "override"]
 OVERRIDE_OUTPUT_KEY = "included"
 
@@ -280,7 +284,16 @@ def main():
             file=sys.stderr,
         )
 
+    presbytery_col = find_column(headers, PRESBYTERY_COLUMN_CANDIDATES)
+    if not presbytery_col:
+        print(
+            f"WARNING: no column matching {PRESBYTERY_COLUMN_CANDIDATES} found -- "
+            f"the presbytery coverage file will not be rebuilt.",
+            file=sys.stderr,
+        )
+
     features = []
+    coverage_entries = []
     included_by_override = 0
     skipped_no_coords = 0
     skipped_no_name = 0
@@ -301,11 +314,27 @@ def main():
             if m:
                 lon, lat = float(m.group(1)), float(m.group(2))
 
-        if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        if lat is not None and lon is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            lat = lon = None
+
+        church_name = str(row.get("church_name") or "").strip()
+        coverage = None
+        if church_name and presbytery_col:
+            # Counted for coverage.html whether or not it's on the map.
+            coverage = {
+                "presbytery": row.get(presbytery_col),
+                # Any rating counts, 0 included (so not a plain truth test).
+                "reviewed": str("" if row.get("lib_level") is None else row.get("lib_level")).strip() != "",
+                "on_map": False,
+                "lat": lat,
+                "lon": lon,
+            }
+            coverage_entries.append(coverage)
+
+        if lat is None or lon is None:
             skipped_no_coords += 1
             continue
 
-        church_name = str(row.get("church_name") or "").strip()
         if not church_name:
             skipped_no_name += 1
             continue
@@ -325,6 +354,8 @@ def main():
         else:
             properties["lib_level"] = lib_level
 
+        if coverage:
+            coverage["on_map"] = True
         features.append({
             "id": str(i),
             "type": "Feature",
@@ -348,6 +379,15 @@ def main():
         f"{skipped_no_name} skipped for missing church_name, "
         f"{skipped_lib_level} skipped for lib_level not in {sorted(PUBLISHED_LIB_LEVELS)})."
     )
+
+    # Counts-only summary for coverage.html. Separate and non-fatal: if it
+    # fails, the congregation file above is still written and committed.
+    if presbytery_col:
+        try:
+            import presbytery_coverage
+            presbytery_coverage.build(coverage_entries)
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: presbytery coverage not rebuilt: {exc!r}", file=sys.stderr)
 
 
 if __name__ == "__main__":

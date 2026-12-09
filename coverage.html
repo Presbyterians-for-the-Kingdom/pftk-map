@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Same policy as index.html: see the note there. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self';
+    style-src 'self' https://fonts.googleapis.com;
+    font-src https://fonts.gstatic.com;
+    img-src 'self' data: https://tile.openstreetmap.org https://pftk-map.goatcounter.com;
+    connect-src 'self' https://pftk-map.goatcounter.com;
+    base-uri 'none';
+    form-action 'none';
+    object-src 'none';
+  ">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="How much of each PC(USA) presbytery Presbyterians for the Kingdom has reviewed so far.">
+  <meta name="theme-color" content="#0B0924" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15142a" media="(prefers-color-scheme: dark)">
+  <title>Review Coverage · The PftK Map</title>
+  <link rel="canonical" href="https://map.pftk.org/coverage">
+  <link rel="icon" href="denominational-seals/pftk.png">
+  <link rel="preload" href="data/presbytery_coverage.geojson" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Merriweather:wght@700&display=swap">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <!-- Bump ?v= on these lines whenever coverage.css, theme.js or coverage.js changes. -->
+  <link rel="stylesheet" href="coverage.css?v=5">
+  <script src="theme.js?v=15"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#list">Skip to presbytery list</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Back to the PftK Map">
+      <img src="denominational-seals/pftk.png" alt="" width="36" height="36">
+    </a>
+    <div class="top-text">
+      <h1>Review coverage</h1>
+      <p>How much of each PC(USA) <span id="heading-what">presbytery</span> PftK has reviewed so far</p>
+    </div>
+    <a class="back" href="./">&larr; Back to the map</a>
+  </header>
+
+  <main class="layout">
+    <div id="map" role="region" aria-label="Map of presbyteries shaded by share reviewed"></div>
+
+    <section class="side" aria-labelledby="summary-heading">
+      <div class="summary">
+        <h2 id="summary-heading" class="sr-only">Summary</h2>
+        <div class="summary-top">
+          <div id="overall-wheel"></div>
+          <p class="big" id="overall">Loading&hellip;</p>
+        </div>
+        <p class="meta" id="meta"></p>
+      </div>
+
+      <div class="level" role="group" aria-label="Show coverage by">
+        <button type="button" data-level="presbytery" aria-pressed="true">Presbyteries</button>
+        <button type="button" data-level="synod" aria-pressed="false">Synods</button>
+      </div>
+
+      <div class="controls">
+        <label class="sr-only" for="filter" id="filter-label">Find a presbytery</label>
+        <input type="search" id="filter" placeholder="Find a presbytery" autocomplete="off" spellcheck="false">
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="pct-asc">Least reviewed first</option>
+            <option value="pct-desc">Most reviewed first</option>
+            <option value="name">A&ndash;Z</option>
+            <option value="left-desc">Most left to review</option>
+          </select>
+        </label>
+      </div>
+
+      <ol class="list" id="list" tabindex="-1" aria-label="Presbyteries"></ol>
+
+      <details class="about">
+        <summary>About this map</summary>
+        <p>Each presbytery or synod is shaded by the share of its congregations PftK has reviewed, whatever the rating. A review that found a congregation isn't a fit still counts as reviewed.</p>
+        <p>Outlines are approximate. Official presbytery boundaries aren't published, so each outline is built from county borders, each county going to the presbytery with most of its congregations. Presbyteries whose congregations sit across other presbyteries' areas, such as the Korean American presbyteries, are listed but not drawn; their congregations still count toward their synod. Synod outlines are their presbyteries' outlines joined together.</p>
+        <p>Counts update automatically from PftK's records several times a day.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="coverage.js?v=5" defer></script>
+</body>
+
+</html>
