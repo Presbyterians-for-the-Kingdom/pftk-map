@@ -8,7 +8,8 @@ Called by sync_sheet_to_geojson.py after the congregation file is written.
 It is published, so it holds counts only, never a church's name or rating:
 
     name      presbytery name, as written in the sheet
-    total     congregations in the sheet for that presbytery
+    total     congregations in the sheet for that presbytery, leaving out any
+              whose status says closed
     reviewed  how many of those are reviewed: any rating (lib_level not blank), or a
               date_of_review with no rating yet
     on_map    how many are on the public map (already public anyway)

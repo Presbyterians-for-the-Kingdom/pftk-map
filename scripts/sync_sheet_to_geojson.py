@@ -90,6 +90,9 @@ PUBLISHED_LIB_LEVELS = {3, 2}
 # Used only for the counts in data/presbytery_coverage.geojson (see
 # presbytery_coverage.py); the presbytery itself is not published per church.
 PRESBYTERY_COLUMN_CANDIDATES = ["presbytery"]
+# Congregations whose status says "closed" are left out of the coverage
+# totals (coverage.html only; the map itself doesn't use this column).
+STATUS_COLUMN_CANDIDATES = ["status"]
 
 OVERRIDE_COLUMN_CANDIDATES = ["map_override", "map override", "override"]
 OVERRIDE_OUTPUT_KEY = "included"
@@ -162,7 +165,7 @@ def get_used_range(token, site_id, file_path, worksheet_name):
 
 
 def find_column(headers, candidates):
-    lower = {h.lower(): h for h in headers if isinstance(h, str)}
+    lower = {h.strip().lower(): h for h in headers if isinstance(h, str)}
     for c in candidates:
         if c in lower:
             return lower[c]
@@ -290,6 +293,14 @@ def main():
         )
 
     presbytery_col = find_column(headers, PRESBYTERY_COLUMN_CANDIDATES)
+    status_col = find_column(headers, STATUS_COLUMN_CANDIDATES)
+    if presbytery_col and not status_col:
+        print(
+            f"WARNING: no column matching {STATUS_COLUMN_CANDIDATES} found -- "
+            f"closed congregations will still count in the coverage totals.",
+            file=sys.stderr,
+        )
+    skipped_closed = 0
     if not presbytery_col:
         print(
             f"WARNING: no column matching {PRESBYTERY_COLUMN_CANDIDATES} found -- "
@@ -324,7 +335,10 @@ def main():
 
         church_name = str(row.get("church_name") or "").strip()
         coverage = None
-        if church_name and presbytery_col:
+        closed = bool(status_col) and "closed" in str(row.get(status_col) or "").lower()
+        if closed:
+            skipped_closed += 1
+        if church_name and presbytery_col and not closed:
             # Counted for coverage.html whether or not it's on the map.
             coverage = {
                 "presbytery": row.get(presbytery_col),
@@ -391,6 +405,8 @@ def main():
     if presbytery_col:
         try:
             import presbytery_coverage
+            if skipped_closed:
+                print(f"Coverage: left out {skipped_closed} congregations whose status says closed.")
             presbytery_coverage.build(coverage_entries)
         except Exception as exc:  # noqa: BLE001
             print(f"WARNING: presbytery coverage not rebuilt: {exc!r}", file=sys.stderr)
