@@ -9,7 +9,8 @@ It is published, so it holds counts only, never a church's name or rating:
 
     name      presbytery name, as written in the sheet
     total     congregations in the sheet for that presbytery
-    reviewed  how many of those have any rating (lib_level not blank)
+    reviewed  how many of those are reviewed: any rating (lib_level not blank), or a
+              date_of_review with no rating yet
     on_map    how many are on the public map (already public anyway)
     synod     from scripts/synods.json; a "synods" list holds the same
               counts and joined outlines per synod

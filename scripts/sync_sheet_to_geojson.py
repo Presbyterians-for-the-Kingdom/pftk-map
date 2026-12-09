@@ -118,6 +118,11 @@ GRAPH_ROOT = "https://graph.microsoft.com/v1.0"
 SCOPES = ["https://graph.microsoft.com/.default"]
 
 
+def has_value(value):
+    """True if a sheet cell holds anything, 0 included."""
+    return value is not None and str(value).strip() != ""
+
+
 def get_token():
     app = msal.ConfidentialClientApplication(
         client_id=os.environ["MS_CLIENT_ID"],
@@ -323,8 +328,9 @@ def main():
             # Counted for coverage.html whether or not it's on the map.
             coverage = {
                 "presbytery": row.get(presbytery_col),
-                # Any rating counts, 0 included (so not a plain truth test).
-                "reviewed": str("" if row.get("lib_level") is None else row.get("lib_level")).strip() != "",
+                # Reviewed: any rating (0 included, so not a plain truth
+                # test), or a review date with no rating yet.
+                "reviewed": has_value(row.get("lib_level")) or has_value(row.get("date_of_review")),
                 "on_map": False,
                 "lat": lat,
                 "lon": lon,
