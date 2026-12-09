@@ -79,7 +79,7 @@
   function styleFor(p) {
     return {
       fillColor: css('--c' + step(p.pct)),
-      fillOpacity: 0.9,
+      fillOpacity: 0.55,
       color: p === active ? css('--ink') : css('--edge'),
       weight: p === active ? 3 : level === 'synod' ? 1.5 : 1,
       opacity: 1

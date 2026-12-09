@@ -485,6 +485,8 @@ span.k5 { background: var(--c5); }
 }
 
 .swatch {
+  /* Same see-through shading as the map (fillOpacity in coverage.js). */
+  opacity: 0.55;
   width: 14px;
   height: 14px;
   border-radius: 3px;
