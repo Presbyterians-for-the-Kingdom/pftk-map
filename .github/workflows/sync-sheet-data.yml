@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install msal requests
+        run: pip install msal requests shapely
 
       - name: Pull sheet and rebuild GeoJSON
         env:
@@ -58,6 +58,7 @@ jobs:
           git config user.name "pftk-data-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/PCUSA_Congregations.geojson
+          git add data/presbytery_coverage.geojson 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

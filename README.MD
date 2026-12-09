@@ -17,6 +17,15 @@ Then, go to your browser and type the URL: http://localhost:8000 to see the PC(U
 - `og-image.png` is the link preview image for Facebook, iMessage, Slack and similar. Regenerate it with `python scripts/make_og_image.py` (needs Pillow) after big data changes.
 - `banner.jpg` is the "Finding a Congregation" header image on pftk.org/map. Regenerate it with `python scripts/make_banner.py` (needs Pillow), then upload it to that strip in the Wix editor by hand. Its overlay looks best at about 20%.
 
+# Presbytery coverage page
+
+`coverage.html` (map.pftk.org/coverage, linked under "About the ratings") shades each presbytery by the share of its congregations PftK has reviewed, any rating counting, with a list you can search and sort.
+
+- Its data, `data/presbytery_coverage.geojson`, is rebuilt by the same sync, from the sheet's `presbytery` and `lib_level` columns, by `scripts/presbytery_coverage.py`. It holds counts only (total, reviewed, on the map) per presbytery: no church names or ratings. If that step fails, the sync warns and still updates the congregation map.
+- Presbytery boundaries aren't published, so the outlines are approximate: each congregation gets the area nearer to it than to any other, joined by presbytery and clipped to the coastline in `scripts/us-land.json` (US Census Bureau via us-atlas, public domain). The Korean American presbyteries and Dakota, whose congregations sit inside other presbyteries, are listed but not drawn.
+- Visits to it are counted as `/coverage`.
+- When you change `coverage.css` or `coverage.js`, bump the `?v=` on their links in `coverage.html`.
+
 # Visit counts
 
 The map sends anonymous counts to GoatCounter (no cookies, no personal data). The dashboard is at https://pftk-map.goatcounter.com. Counting only runs on map.pftk.org, never on a local copy.
