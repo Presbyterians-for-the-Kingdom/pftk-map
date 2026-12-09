@@ -244,6 +244,53 @@ body {
   font-size: 13px;
 }
 
+/* Presbyteries / Synods switch */
+.level {
+  display: flex;
+  margin: 12px 16px 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--mist);
+}
+
+.level[hidden] {
+  display: none;
+}
+
+.level button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.level button[aria-pressed="true"] {
+  background: var(--solid);
+  color: #fff;
+}
+
+.drill {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.drill:hover {
+  background: var(--mist);
+}
+
 .controls {
   display: flex;
   gap: 8px;

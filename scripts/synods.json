@@ -1,0 +1,19 @@
+{
+  "_note": "Which synod each presbytery belongs to, for coverage.html. From Wikipedia's 'List of Presbyterian Church (USA) synods and presbyteries' (164 presbyteries, including the 2025 Snake River and Mountain Laurel mergers). Names are matched loosely (case, 'The', 'St.'/'St', '&'/'And', 'Presbiterio de' are ignored), so they needn't match the sheet's spelling exactly. If a presbytery merges or moves, edit it here; the sync log warns about any presbytery in the sheet that isn't listed.",
+  "Alaska-Northwest": ["Inland Northwest", "Northwest Coast", "Olympia", "Seattle", "Yukon"],
+  "Boriquén (Puerto Rico)": ["Noroeste", "San Juan", "Suroeste"],
+  "Covenant": ["Cincinnati", "Detroit", "Eastminster", "Lake Huron", "Lake Michigan", "Mackinac", "Maumee Valley", "Miami Valley", "Muskingum Valley", "Scioto Valley", "Western Reserve"],
+  "Lakes and Prairies": ["Central Nebraska", "Dakota", "Des Moines", "East Iowa", "Homestead", "John Knox", "Milwaukee", "Minnesota Valleys", "Missouri River Valley", "North Central Iowa", "Northern Plains", "Northern Waters", "Prospect Hill", "South Dakota", "Twin Cities Area", "Winnebago"],
+  "Lincoln Trails": ["Blackhawk", "Chicago", "Great Rivers", "Midwest Korean American", "Ohio Valley", "Southeastern Illinois", "Wabash Valley", "Whitewater Valley"],
+  "Living Waters": ["East Tennessee", "Holston", "Mid-Kentucky", "Mid-South", "Middle Tennessee", "Mississippi", "North Alabama", "St. Andrew", "Sheppards and Lapsley", "South Alabama", "Transylvania", "Western Kentucky"],
+  "Mid-America": ["Giddings-Lovejoy", "Heartland", "John Calvin", "Missouri Union", "Northern Kansas", "Southern Kansas"],
+  "Mid-Atlantic": ["Abingdon", "Atlantic Korean American", "Baltimore", "Charlotte", "Coastal Carolina", "Eastern Virginia", "James", "National Capital", "New Castle", "New Hope", "Peaks", "Salem", "Shenandoah", "Western North Carolina"],
+  "Northeast": ["Albany", "Boston", "Cayuga-Syracuse", "Coastlands", "Eastern Korean American", "Genesee Valley", "Geneva", "Highlands", "Hudson River", "Long Island", "New York City", "Northeast New Jersey", "Northern New England", "Northern New York", "Southern New England", "Southern New Jersey", "Susquehanna Valley", "Utica", "Western New York"],
+  "Pacific": ["Cascades", "Eastern Oregon", "Nevada", "North Central California", "Redwoods", "San Francisco", "San Joaquin", "San Jose", "Snake River"],
+  "Rocky Mountains": ["Denver", "Glacier", "Plains and Peaks", "Pueblo", "Utah", "Western Colorado", "Wyoming", "Yellowstone"],
+  "South Atlantic": ["Central Florida", "Charleston-Atlantic", "Cherokee", "Flint River", "Florida", "Foothills", "Greater Atlanta", "New Harmony", "Northeast Georgia", "Peace River", "Providence", "St. Augustine", "Savannah", "Tampa Bay", "Trinity", "Tropical Florida"],
+  "Southern California and Hawaii": ["Los Ranchos", "Pacific", "Riverside", "San Diego", "San Fernando", "San Gabriel", "Santa Barbara"],
+  "Southwest": ["de Cristo", "Grand Canyon", "Santa Fe", "Sierra Blanca"],
+  "Sun": ["Arkansas", "Cimarron", "Eastern Oklahoma", "Grace", "Indian Nations", "Mission", "New Covenant", "Palo Duro", "Pines", "South Louisiana", "Tres Rios"],
+  "Trinity": ["Beaver-Butler", "Carlisle", "Donegal", "Huntingdon", "Kiskiminetas", "Lake Erie", "Mountain Laurel", "Northumberland", "Philadelphia", "Pittsburgh", "Redstone", "Shenango", "Upper Ohio Valley", "Washington", "West Virginia"]
+}
