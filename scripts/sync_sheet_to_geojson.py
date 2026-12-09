@@ -46,6 +46,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from urllib.parse import urlparse, urlunparse
 
 import requests
@@ -301,6 +302,7 @@ def main():
             file=sys.stderr,
         )
     skipped_closed = 0
+    status_values = Counter()
     if not presbytery_col:
         print(
             f"WARNING: no column matching {PRESBYTERY_COLUMN_CANDIDATES} found -- "
@@ -335,7 +337,9 @@ def main():
 
         church_name = str(row.get("church_name") or "").strip()
         coverage = None
-        closed = bool(status_col) and "closed" in str(row.get(status_col) or "").lower()
+        status = str(row.get(status_col) or "").strip() if status_col else ""
+        status_values[status or "(blank)"] += 1
+        closed = "closed" in status.lower()
         if closed:
             skipped_closed += 1
         if church_name and presbytery_col and not closed:
@@ -405,6 +409,11 @@ def main():
     if presbytery_col:
         try:
             import presbytery_coverage
+            if status_col:
+                # Counts per status value (no church names), so the log shows
+                # which values exist and which were treated as closed.
+                print("Coverage: status values: " + ", ".join(
+                    f"{v!r} {n}" for v, n in status_values.most_common()))
             if skipped_closed:
                 print(f"Coverage: left out {skipped_closed} congregations whose status says closed.")
             presbytery_coverage.build(coverage_entries)
