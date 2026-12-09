@@ -93,16 +93,44 @@
   // Theme changes (device setting or the map's saved choice).
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
 
+  // Completion wheel: a ring filled to the share reviewed, in that share's
+  // shading colour, with the percentage in the middle. Plain SVG attributes
+  // (no style="", which the CSP blocks).
+  function wheel(pct, size) {
+    const r = 15.9155; // circumference 100, so the dash length is the percent
+    const filled = Math.max(0, Math.min(100, pct * 100));
+    const arc = filled > 0
+      ? `<circle class="ring-fg k${step(pct)}" cx="18" cy="18" r="${r}" stroke-dasharray="${filled.toFixed(2)} ${(100 - filled).toFixed(2)}" stroke-dashoffset="25"/>`
+      : '';
+    return `<svg class="wheel" width="${size}" height="${size}" viewBox="0 0 36 36" role="img" aria-label="${pctText(pct)} reviewed">` +
+      `<circle class="ring-bg" cx="18" cy="18" r="${r}"/>${arc}` +
+      `<text x="18" y="18" class="ring-text" dominant-baseline="central" text-anchor="middle">${pctText(pct)}</text></svg>`;
+  }
+
   function popupHtml(p) {
     const left = p.total - p.reviewed;
-    let html = `<div class="pop"><h3>${esc(p.level === 'synod' ? 'Synod of ' + p.name : p.name)}</h3>` +
-      `<p><strong>${pctText(p.pct)} reviewed</strong> · ${fmt.format(p.reviewed)} of ${fmt.format(p.total)} congregations</p>` +
-      `<p>${left ? fmt.format(left) + ' left to review' : 'Every congregation reviewed'}</p>` +
-      `<p>${fmt.format(p.on_map)} on the PftK map</p>`;
+    const title = p.level === 'synod' ? 'Synod of ' + p.name : p.name;
+    let html = `<div class="pop"><h3>${esc(title)}</h3><div class="pop-top">${wheel(p.pct, 84)}<dl class="stats">` +
+      `<div><dt>Reviewed</dt><dd>${fmt.format(p.reviewed)} of ${fmt.format(p.total)}</dd></div>` +
+      `<div><dt>Left to review</dt><dd>${fmt.format(left)}</dd></div>` +
+      `<div><dt>On the PftK map</dt><dd>${fmt.format(p.on_map)}</dd></div>` +
+      (p.level === 'synod' ? `<div><dt>Presbyteries</dt><dd>${p.presbyteries}</dd></div>` : '') +
+      '</dl></div>';
     if (p.level === 'synod') {
-      html += `<p><button type="button" class="drill" data-synod="${esc(p.name)}">Show its ${p.presbyteries} presbyteries</button></p>`;
-    } else if (p.synod) {
-      html += `<p>Synod of ${esc(p.synod)}</p>`;
+      const members = LEVELS.presbytery.items.filter((x) => x.synod === p.name)
+        .sort((a, b) => a.pct - b.pct || a.name.localeCompare(b.name));
+      if (members.length) {
+        html += '<p class="pop-sub">Its presbyteries, least reviewed first</p><ul class="pop-list">' +
+          members.map((m) => `<li><button type="button" class="go" data-level="presbytery" data-name="${esc(m.name)}">` +
+            `<span class="dot k${step(m.pct)}" aria-hidden="true"></span><span class="pl-name">${esc(m.name)}</span>` +
+            `<span class="pl-pct">${pctText(m.pct)}</span></button></li>`).join('') + '</ul>';
+      }
+      html += `<button type="button" class="drill" data-synod="${esc(p.name)}">Show its presbyteries on the map</button>`;
+    } else {
+      if (p.spread_out) html += '<p class="pop-sub">Not drawn: its congregations sit across other presbyteries.</p>';
+      if (p.synod) {
+        html += `<button type="button" class="go drill" data-level="synod" data-name="${esc(p.synod)}">View the Synod of ${esc(p.synod)}</button>`;
+      }
     }
     return html + '</div>';
   }
@@ -120,7 +148,8 @@
     if (p.layer) {
       p.layer.setStyle(styleFor(p));
       p.layer.bringToFront();
-      if (zoom) map.fitBounds(p.layer.getBounds(), { maxZoom: 8, padding: [24, 24] });
+      // Jump (no animation) so the popup can then pan itself fully into view.
+      if (zoom) map.fitBounds(p.layer.getBounds(), { maxZoom: 8, padding: [24, 24], animate: false });
       p.layer.openPopup(zoom ? p.layer.getBounds().getCenter() : undefined);
     }
   }
@@ -151,7 +180,7 @@
       return `<li><button type="button" class="row${p === active ? ' active' : ''}" data-name="${esc(p.name)}">` +
         `<span class="name">${esc(p.name)}</span><span class="pct">${pctText(p.pct)}</span>` +
         `<span class="detail">${fmt.format(p.reviewed)} of ${fmt.format(p.total)} reviewed${note}</span>` +
-        '<span class="mini" aria-hidden="true"><span></span></span>' +
+        `<span class="mini" aria-hidden="true"><span class="k${step(p.pct)}"></span></span>` +
         '</button></li>';
     }).join('');
     // Widths set here, not in the HTML: the page's CSP blocks style="".
@@ -165,8 +194,8 @@
     const total = all.reduce((s, p) => s + p.total, 0);
     const reviewed = all.reduce((s, p) => s + p.reviewed, 0);
     const pct = total ? reviewed / total : 0;
+    $('overall-wheel').innerHTML = wheel(pct, 72);
     $('overall').innerHTML = `<strong>${pctText(pct)}</strong> of PC(USA) congregations reviewed`;
-    $('overall-bar').style.width = (pct * 100).toFixed(1) + '%';
     const started = all.filter((p) => p.reviewed > 0).length;
     let meta = `${fmt.format(reviewed)} of ${fmt.format(total)} congregations · ` +
       `${started} of ${all.length} ${LEVELS[level].many} started`;
@@ -205,24 +234,42 @@
     b.addEventListener('click', () => { if (b.dataset.level !== level) setLevel(b.dataset.level, { keepView: true }); });
   });
 
-  // "Show its presbyteries" in a synod's popup.
+  // Buttons in a popup: a synod's presbyteries, "Show its presbyteries on
+  // the map", and a presbytery's "View the Synod of ...".
+  function goTo(levelKey, name) {
+    const target = LEVELS[levelKey].items.find((x) => x.name === name);
+    if (!target) return;
+    if (level !== levelKey) setLevel(levelKey, { keepView: true });
+    $('filter').value = '';
+    renderList();
+    select(target, { zoom: true });
+  }
+
   map.on('popupopen', (e) => {
-    const btn = e.popup.getElement().querySelector('.drill');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const synod = LEVELS.synod.items.find((s) => s.name === btn.dataset.synod);
-      setLevel('presbytery', { keepView: true });
-      $('filter').value = synod.name;
-      renderList();
-      if (synod.layer) map.fitBounds(synod.layer.getBounds(), { padding: [24, 24] });
+    const el = e.popup.getElement();
+    el.querySelectorAll('.go').forEach((btn) => {
+      btn.addEventListener('click', () => goTo(btn.dataset.level, btn.dataset.name));
     });
+    const drill = el.querySelector('.drill[data-synod]');
+    if (drill) {
+      drill.addEventListener('click', () => {
+        const synod = LEVELS.synod.items.find((x) => x.name === drill.dataset.synod);
+        setLevel('presbytery', { keepView: true });
+        $('filter').value = synod.name;
+        renderList();
+        if (synod.layer) map.fitBounds(synod.layer.getBounds(), { padding: [24, 24] });
+      });
+    }
   });
 
   $('list').addEventListener('click', (e) => {
     const btn = e.target.closest('.row');
     if (!btn) return;
     const p = items().find((x) => x.name === btn.dataset.name);
-    if (p) select(p, { zoom: true, fromList: true });
+    if (!p) return;
+    // On phones the map is above the list: bring it back into view.
+    if (window.matchMedia('(max-width: 760px)').matches) $('map').scrollIntoView({ block: 'start' });
+    select(p, { zoom: true, fromList: true });
   });
   $('filter').addEventListener('input', renderList);
   $('sort').addEventListener('change', renderList);
@@ -244,7 +291,7 @@
         const p = lv.items.find((x) => x.feature === f);
         l.feature.p = p;
         p.layer = l;
-        l.bindPopup(() => popupHtml(p), { autoPanPadding: [24, 24] });
+        l.bindPopup(() => popupHtml(p), { autoPanPadding: [16, 16], minWidth: 260, maxWidth: 300 });
         l.bindTooltip(`${esc(p.name)}: ${pctText(p.pct)}`, { sticky: true, direction: 'top' });
         l.on('click', () => select(p));
         l.on('mouseover', () => { if (p !== active) l.setStyle({ weight: 2.5 }); });

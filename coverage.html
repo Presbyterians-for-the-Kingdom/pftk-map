@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Merriweather:wght@700&display=swap">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <!-- Bump ?v= on these lines whenever coverage.css, theme.js or coverage.js changes. -->
-  <link rel="stylesheet" href="coverage.css?v=3">
+  <link rel="stylesheet" href="coverage.css?v=5">
   <script src="theme.js?v=15"></script>
 </head>
 
@@ -54,8 +54,10 @@
     <section class="side" aria-labelledby="summary-heading">
       <div class="summary">
         <h2 id="summary-heading" class="sr-only">Summary</h2>
-        <p class="big" id="overall">Loading&hellip;</p>
-        <div class="bar" aria-hidden="true"><span id="overall-bar"></span></div>
+        <div class="summary-top">
+          <div id="overall-wheel"></div>
+          <p class="big" id="overall">Loading&hellip;</p>
+        </div>
         <p class="meta" id="meta"></p>
       </div>
 
@@ -90,7 +92,7 @@
   </main>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="coverage.js?v=3" defer></script>
+  <script src="coverage.js?v=5" defer></script>
 </body>
 
 </html>

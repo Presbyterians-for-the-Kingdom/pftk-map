@@ -44,6 +44,10 @@ NON_GEOGRAPHIC_NAMES = {"dakota"}
 # congregations; below it, the county is split between them.
 SPLIT_SHARE = 0.75
 
+# Holes smaller than this (square degrees, about 15 square miles) are gaps
+# left between counties, not real holes, and are filled in.
+MIN_HOLE_AREA = 0.004
+
 # Lon is squeezed so a degree east-west is about as long as a degree
 # north-south across the lower 48 (cos 38°), which keeps the areas honest.
 X_SCALE = 0.79
@@ -80,7 +84,7 @@ def build(entries):
     # Shapely is only needed here, so a missing install can't stop the main
     # congregation sync (the caller catches errors from this module).
     import shapely
-    from shapely.geometry import shape, mapping
+    from shapely.geometry import Polygon, shape, mapping
 
     counts = defaultdict(Counter)
     points = defaultdict(Counter)  # rounded (x, y) -> presbytery votes
@@ -159,9 +163,19 @@ def build(entries):
     synod_names = sorted(synod_parts)
     synod_areas = [shapely.union_all(synod_parts[n]) for n in synod_names]
 
+    def drop_specks(geom):
+        # Tiny holes (gaps between simplified counties) would show as white
+        # specks inside an outline: fill them.
+        polys = getattr(geom, "geoms", [geom])
+        kept = [Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > MIN_HOLE_AREA])
+                for p in polys if p.geom_type == "Polygon"]
+        return shapely.union_all(kept) if kept else geom
+
     def finish(areas):
+        areas = [drop_specks(a) for a in areas]
         # Simplify a whole layer together so neighbours keep a shared border.
         areas = shapely.coverage_simplify(areas, 0.01)
+        areas = [drop_specks(a) for a in areas]
         return [shapely.transform(a, lambda xy: xy / [X_SCALE, 1]) for a in areas]
 
     geometry = dict(zip(names, finish(raw_areas)))
