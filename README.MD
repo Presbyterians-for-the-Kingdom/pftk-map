@@ -19,7 +19,7 @@ Then, go to your browser and type the URL: http://localhost:8000 to see the PC(U
 
 # Presbytery coverage page
 
-`coverage.html` (map.pftk.org/coverage, linked under "About the ratings") shades each presbytery, or each synod with the toggle, by the share of its congregations PftK has reviewed, any rating counting, with a list you can search and sort.
+`coverage.html` (map.pftk.org/coverage; not linked from the main map, and marked noindex, until approved for public use) shades each presbytery, or each synod with the toggle, by the share of its congregations PftK has reviewed, any rating counting, with a list you can search and sort.
 
 - Its data, `data/presbytery_coverage.geojson`, is rebuilt by the same sync, from the sheet's `presbytery` and `lib_level` columns, by `scripts/presbytery_coverage.py`. Synods come from `scripts/synods.json` (edit it if a presbytery merges or moves; the sync log names any presbytery it can't place). It holds counts only (total, reviewed, on the map) per presbytery: no church names or ratings. If that step fails, the sync warns and still updates the congregation map.
 - Presbytery boundaries aren't published, so the outlines are approximate, built from county borders in `scripts/us-counties.json` (US Census Bureau via us-atlas, public domain): each county goes to the presbytery with most of its congregations, an empty county to the presbytery of the nearest congregation, and a county shared between presbyteries (big metro counties) is split between them. The Korean American presbyteries and Dakota, whose congregations sit inside other presbyteries, are listed but not drawn.
