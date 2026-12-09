@@ -1,6 +1,8 @@
 /* Styles for coverage.html. Colour tokens follow styles.css; keep the three
    theme blocks below the same, as there. --c0..--c5 are the shading steps,
-   from none reviewed to all reviewed. */
+   from none reviewed to all reviewed: "none" is near-blank, then one
+   green from light to dark (flipped in dark mode), evenly spaced in OKLCH
+   lightness so each step reads as a clear jump. */
 :root {
   --ink: #0B0924;
   --ink-2: #4a4862;
@@ -15,12 +17,12 @@
   --shadow: 0 6px 24px rgba(11, 9, 36, 0.14), 0 1px 3px rgba(11, 9, 36, 0.1);
   --tiles: none;
   --edge: #ffffff;
-  --c0: #d9d8e3;
-  --c1: #d2ebdc;
-  --c2: #a3d4b6;
-  --c3: #63b088;
-  --c4: #2f8a5c;
-  --c5: #1d6b45;
+  --c0: #f3f3f6;
+  --c1: #c1eacb;
+  --c2: #7fcc94;
+  --c3: #3aa460;
+  --c4: #1a763f;
+  --c5: #074a24;
   --font: Lexend, system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: Merriweather, Georgia, serif;
   color-scheme: light;
@@ -40,12 +42,12 @@
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
     --tiles: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.6);
     --edge: #15142a;
-    --c0: #3a3953;
-    --c1: #1f4636;
-    --c2: #25603f;
-    --c3: #2f7d52;
-    --c4: #3f9e6e;
-    --c5: #74c79b;
+    --c0: #262530;
+    --c1: #1c472a;
+    --c2: #1f6f3d;
+    --c3: #2e9a57;
+    --c4: #5dc47e;
+    --c5: #abe9bb;
     color-scheme: dark;
   }
 }
@@ -63,12 +65,12 @@
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
   --tiles: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.6);
   --edge: #15142a;
-  --c0: #3a3953;
-  --c1: #1f4636;
-  --c2: #25603f;
-  --c3: #2f7d52;
-  --c4: #3f9e6e;
-  --c5: #74c79b;
+  --c0: #262530;
+  --c1: #1c472a;
+  --c2: #1f6f3d;
+  --c3: #2e9a57;
+  --c4: #5dc47e;
+  --c5: #abe9bb;
   color-scheme: dark;
 }
 
@@ -226,7 +228,7 @@ body {
   height: 8px;
   margin: 10px 0 8px;
   border-radius: 999px;
-  background: var(--c0);
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -384,7 +386,7 @@ body {
   height: 5px;
   margin-top: 4px;
   border-radius: 999px;
-  background: var(--c0);
+  background: var(--line);
   overflow: hidden;
 }
 

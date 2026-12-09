@@ -15,21 +15,23 @@ It is published, so it holds counts only, never a church's name or rating:
               counts and joined outlines per synod
 
 Presbytery boundaries aren't published anywhere we can use, so each outline
-is approximate: every congregation with coordinates is given the area closer
-to it than to any other congregation (a Voronoi diagram), the areas are
-joined by presbytery and clipped to the US coastline (scripts/us-land.json).
+is approximate, built from county borders (scripts/us-counties.json, US
+Census via us-atlas), since presbyteries mostly follow county lines:
+  - a county goes to the presbytery that has most of its congregations;
+  - a county with none goes to the presbytery of the nearest congregation;
+  - a county split between presbyteries (big metro counties) is divided
+    between them, each part going to its nearest congregation.
 Presbyteries whose congregations are spread across other presbyteries'
 ground (the Korean American presbyteries, Dakota) get no outline; they are
 listed with geometry null so the page can show them in its list.
 """
 
 import json
-import math
 import os
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAND_PATH = os.path.join(HERE, "us-land.json")
+COUNTIES_PATH = os.path.join(HERE, "us-counties.json")
 SYNODS_PATH = os.path.join(HERE, "synods.json")
 OUTPUT_PATH = os.environ.get(
     "COVERAGE_OUTPUT", os.path.join(HERE, "..", "data", "presbytery_coverage.geojson"))
@@ -37,6 +39,10 @@ OUTPUT_PATH = os.environ.get(
 # Non-geographic presbyteries: their churches sit inside other presbyteries.
 NON_GEOGRAPHIC_WORDS = ("korean", "hanmi")
 NON_GEOGRAPHIC_NAMES = {"dakota"}
+
+# A county goes wholly to the presbytery with at least this share of its
+# congregations; below it, the county is split between them.
+SPLIT_SHARE = 0.75
 
 # Lon is squeezed so a degree east-west is about as long as a degree
 # north-south across the lower 48 (cos 38°), which keeps the areas honest.
@@ -74,7 +80,7 @@ def build(entries):
     # Shapely is only needed here, so a missing install can't stop the main
     # congregation sync (the caller catches errors from this module).
     import shapely
-    from shapely.geometry import MultiPoint, shape, mapping
+    from shapely.geometry import shape, mapping
 
     counts = defaultdict(Counter)
     points = defaultdict(Counter)  # rounded (x, y) -> presbytery votes
@@ -93,19 +99,51 @@ def build(entries):
 
     unassigned = counts.pop(None, Counter())["total"]
 
-    # Voronoi cells, one per distinct location, in the same order.
+    # Outlines are built from county borders, since presbyteries mostly
+    # follow county lines (see the module docstring).
     keys = list(points)
     owner = [points[k].most_common(1)[0][0] for k in keys]
-    land_raw = json.load(open(LAND_PATH, encoding="utf-8"))["geometry"]
-    land = shape(land_raw)
-    land = shapely.transform(land, lambda xy: xy * [X_SCALE, 1])
-    cells = shapely.voronoi_polygons(MultiPoint(keys), extend_to=land.envelope.buffer(5), ordered=True)
+    weight = [sum(points[k].values()) for k in keys]
+    with open(COUNTIES_PATH, encoding="utf-8") as f:
+        counties = [shape(g) for g in json.load(f)["counties"].values()]
+    counties = [shapely.transform(c, lambda xy: xy * [X_SCALE, 1]) for c in counties]
+    county_tree = shapely.STRtree(counties)
+    point_geoms = shapely.points(keys)
+    point_tree = shapely.STRtree(point_geoms)
+
+    # Which county each congregation is in (nearest, for a pin just offshore).
+    in_county = defaultdict(list)
+    for i, pt in enumerate(point_geoms):
+        hits = county_tree.query(pt, predicate="intersects")
+        ci = int(hits[0]) if len(hits) else int(county_tree.nearest(pt))
+        in_county[ci].append(i)
 
     by_name = defaultdict(list)
-    for cell, name in zip(cells.geoms, owner):
-        by_name[name].append(cell)
+    for ci, county in enumerate(counties):
+        idx = in_county.get(ci)
+        if not idx:
+            # No congregations: goes to whoever's congregation is nearest.
+            near = int(point_tree.nearest(county.representative_point()))
+            by_name[owner[near]].append(county)
+            continue
+        votes = Counter()
+        for i in idx:
+            votes[owner[i]] += weight[i]
+        top, n = votes.most_common(1)[0]
+        if n >= SPLIT_SHARE * sum(votes.values()) or len(idx) < 2:
+            by_name[top].append(county)
+            continue
+        # A county shared between presbyteries (a big metro county): split
+        # just this county, giving each part to its nearest congregation.
+        cells = shapely.voronoi_polygons(
+            shapely.multipoints([keys[i] for i in idx]), extend_to=county.envelope.buffer(1), ordered=True)
+        for cell, i in zip(cells.geoms, idx):
+            piece = cell.intersection(county)
+            if not piece.is_empty:
+                by_name[owner[i]].append(piece)
+
     names = sorted(by_name)
-    raw_areas = [shapely.union_all(by_name[n]).intersection(land) for n in names]
+    raw_areas = [shapely.union_all(by_name[n]).buffer(0) for n in names]
 
     synod_of = load_synods()
     unknown = sorted(n for n in counts if synod_of(n) is None)
@@ -123,7 +161,7 @@ def build(entries):
 
     def finish(areas):
         # Simplify a whole layer together so neighbours keep a shared border.
-        areas = shapely.coverage_simplify(areas, 0.02)
+        areas = shapely.coverage_simplify(areas, 0.01)
         return [shapely.transform(a, lambda xy: xy / [X_SCALE, 1]) for a in areas]
 
     geometry = dict(zip(names, finish(raw_areas)))
