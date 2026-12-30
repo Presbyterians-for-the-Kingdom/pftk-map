@@ -52,6 +52,8 @@ from urllib.parse import urlparse, urlunparse
 import requests
 import msal
 
+import check_links
+
 # --- Config -----------------------------------------------------------
 
 # Chairman's narrower set, per explicit sign-off. NOTE this does NOT match
@@ -387,6 +389,17 @@ def main():
             "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]},
             "properties": properties,
         })
+
+    # Links the weekly check found to be gambling, porn or dead stay hidden.
+    # Ones that are no longer in the sheet have been corrected, so forget them.
+    link_status = check_links.load_status()
+    still_used = check_links.hide_links(features, link_status)
+    corrected = set(link_status["hidden"]) - still_used - set(link_status["always_show"])
+    if corrected:
+        for url in corrected:
+            del link_status["hidden"][url]
+        check_links.save_status(link_status)
+    print(f"Hid {len(still_used)} bad website links; {len(corrected)} have been corrected in the sheet.")
 
     # Compact, one feature per line: about half the size of indented JSON,
     # and a change to one church is still a one-line diff.

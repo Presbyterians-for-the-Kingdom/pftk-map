@@ -1,0 +1,531 @@
+{
+ "always_show": [],
+ "dead_checks": {
+  "1stpresbyteriandouglasga.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "1stpresbyterianmonongahela.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "1stprescp.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "alamedakpc.korean.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "bepresby.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "calpresby.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "eurekapresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "firstpresbybarnesville.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "firstpresbyterianchurchderidder.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "firstpresbyteriantifton.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "floridamesachurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "fpcgc.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "goodnewschurchofsf.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "home.kcmusa.org/kpct21": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "https.www.qfpc.org/": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "lincolnplacepresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "newprovidencepresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "noblestownunitedpresbyterianchurch.com/": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "palaciospresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "pendletonpresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "presbyterianchurchmptx.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "providencepres.life": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "ramseyerpresby.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "shadypresby.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "springcityfirstpres.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "steffinhill.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "unionpres.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "upambridge.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "vpcmesquite.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "washtucnachurch.webs.com/": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.1stprescolumbia.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.altapres.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.ascensionpeacepresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.bakerscreekpc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.belmontpres.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.blackshearpresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.buntynpresbyterianchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.burgettstownpresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.centralpresweb.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.clarkmillersburgchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.coalbrookpres.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.colerainchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.commercepres.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.covenantgrafton.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.deercreekpres.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.dobysbridge.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.elcorderopcusa.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.facebook.com\\fpcokmulgee": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.federatedchurchoforland.us": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbystc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbyterianchurchquitman.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbyterianchurchwpb.com/": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbyterianlafollette.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbyterianofdarien.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresbyterianogden.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstprescoalinga.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresmontrose.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpresmp.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.firstpreswoodruff.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpc-lewisville.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpcbaycity.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpcennis.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpcinverness.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpcjoplin.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpclc.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fpcmw.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.fredericksburgpresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.gbpres.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.gladdenupchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.glendalepresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.globefirstpresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.gracechurchpdx.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.grimesfirstpresbyterianchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.hamiltonpresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.hillsborotxfpc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.iglesiapmu.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.jkpcusa.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.john-knox-church.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.kgspc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.kirkinthepines.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.lvhpc.church": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.mahoningpresby.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.millersburgfirst.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.mtnviewnow.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.muncypresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.nbpresby.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.newfaithpres1.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.newmarketpresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.norritonchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.northbranchpresbyterianchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.northminstercolumbiasc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.oahepresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.oakdaleupc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.oldgladepresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.orgsites.com/in/aurora1stpresby": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.pigeoncreekchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.pioneerchurchpcusa.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.pipecreeklittlerrockchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.pleasantunity.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.providencepresbyterian.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.renokoreanchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.saludapresbyterian.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.sanmateopresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.shinilchurch.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.slateville.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.springcreekpresbyterian.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.springlakepc.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.sspc-pcusa.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.standrewspresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.taylorstownpresbyterian.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.terrabellaupc.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.tpcbutler.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.tpcoroville.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.universalupc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.upsalachurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.vkpcwa.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.vupc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.wellsburgpresbyterianchurch.com": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.westminsterchurch.cc": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.westminsterchurch.net": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.westmorlandcpc.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  },
+  "www.yeadonpresbyterianchurch.org": {
+   "checks": 1,
+   "last": "2026-12-30"
+  }
+ },
+ "hidden": {
+  "bedfordpresbyva.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "bethanypresbyterianchurch.net": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "lloydpres.com": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "trinityashtabula.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "www.foothillpc.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "www.metairieridgepc.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "www.olivetcovenant.com": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "www.tazpreschurch.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  },
+  "www.tworidgeschurch.org": {
+   "reason": "gambling",
+   "since": "2026-12-30"
+  }
+ }
+}
