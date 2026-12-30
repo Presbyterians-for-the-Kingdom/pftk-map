@@ -9,12 +9,18 @@ on:
 permissions:
   contents: write   # needed so the job can push the updated data file
 
+# Shared with check-church-links.yml, so the two never push at the same time.
+concurrency:
+  group: congregation-data
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # latest, even if this run had to wait its turn
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -53,12 +59,20 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           rm location-report.csv
 
+      - name: Check newly added website links
+        # So a bad link on a newly listed church doesn't wait for the weekly
+        # check. Never blocks the sync.
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/check_links.py --new-only >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit updated data if it changed
         run: |
           git config user.name "pftk-data-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/PCUSA_Congregations.geojson
           git add data/presbytery_coverage.geojson 2>/dev/null || true
+          git add data/link_status.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

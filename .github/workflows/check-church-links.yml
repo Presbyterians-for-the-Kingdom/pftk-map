@@ -1,0 +1,48 @@
+name: Check church website links
+
+on:
+  schedule:
+    # Mondays at 09:30 UTC, between two syncs.
+    - cron: "30 9 * * 1"
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write   # needed so the job can push the updated data files
+
+# Shared with sync-sheet-data.yml, so the two never push at the same time.
+concurrency:
+  group: congregation-data
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # latest, even if this run had to wait its turn
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Check links and hide the bad ones
+        # The list of hidden and unclear links goes on the run's summary page.
+        run: python scripts/check_links.py >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit hidden links if they changed
+        run: |
+          git config user.name "pftk-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/PCUSA_Congregations.geojson data/link_status.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Hide bad church website links [skip ci]"
+            git push
+          fi
